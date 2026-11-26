@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 import time
+from bar_alignment import align_blocks
 
 CHAR_PX = 10        # approx. advance width of FiraCode Nerd Font 12 on the bar
 RESERVE_CHARS = 6   # safety margin (separators, tray, rounding)
@@ -79,7 +80,7 @@ def main():
         if body.startswith(","):
             prefix, body = ",", body[1:]
         try:
-            blocks = process(json.loads(body), avail)
+            blocks = align_blocks(process(json.loads(body), avail))
             sys.stdout.write(prefix + json.dumps(blocks, ensure_ascii=False) + "\n")
         except json.JSONDecodeError:
             sys.stdout.write(line)

@@ -111,8 +111,8 @@
     frame_width = 2
 
     # Defines color of the frame around the notification window.
-    # Dracula purple
-    frame_color = "#bd93f9"
+    # Match the i3status bar palette
+    frame_color = "#F0C674"
 
     # Size of gap to display between notifications - requires a compositor.
     # If value is greater than 0, separator_height will be ignored and a border
@@ -361,26 +361,26 @@
 [urgency_low]
     # IMPORTANT: colors have to be defined in quotation marks.
     # Otherwise the "#" and following would be interpreted as a comment.
-    background = "#091833"
-    foreground = "#0abdc6"
-    frame_color = "#0abdc6"
+    background = "#282A2E"
+    foreground = "#ffffff"
+    frame_color = "#F0C674"
     timeout = 6
     # Icon for notifications with low urgency
     default_icon = dialog-information
 
 [urgency_normal]
-    background = "#091833"
-    foreground = "#0abdc6"
-    frame_color = "#0abdc6"
+    background = "#282A2E"
+    foreground = "#ffffff"
+    frame_color = "#F0C674"
     timeout = 8
     override_pause_level = 30
     # Icon for notifications with normal urgency
     default_icon = dialog-information
 
 [urgency_critical]
-    background = "#091833"
-    foreground = "#0abdc6"
-    frame_color = "#0abdc6"
+    background = "#282A2E"
+    foreground = "#ffffff"
+    frame_color = "#FF5555"
     timeout = 0
     override_pause_level = 60
     # Icon for notifications with critical urgency
