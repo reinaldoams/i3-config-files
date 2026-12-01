@@ -75,10 +75,15 @@ def input_device_blocks():
         pass
 
     icons = (('keyboard', '󰌌'), ('mouse', '󰍽'))
-    return [dict(name=f'{kind}_connected', full_text=icon,
-                 color='#50FA7B' if connected[kind] else '#6E6E6E',
-                 separator=False, separator_block_width=8)
-            for kind, icon in icons]
+    blocks = [dict(name=f'{kind}_connected',
+                   full_text=f' {icon}{" " if kind == "mouse" else ""}',
+                   color='#50FA7B' if connected[kind] else '#6E6E6E',
+                   separator=False, separator_block_width=8)
+              for kind, icon in icons]
+    blocks.append(dict(name='input_device_separator', full_text='•',
+                       color='#ffffff', separator=False,
+                       separator_block_width=8))
+    return blocks
 
 
 def main():
