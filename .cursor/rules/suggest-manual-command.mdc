@@ -1,0 +1,8 @@
+---
+description: Suggest a command for the user to run when Codex cannot execute an action
+alwaysApply: true
+---
+
+# Manual command fallback
+
+When an action is blocked or unavailable and you cannot complete it yourself, explain the blocker briefly and provide the exact command or steps the user can run to finish the requested action. Use safe, explicit paths and preserve the user's requested scope. Do not suggest a command that bypasses a safety restriction or approval gate; explain the required approval when one is needed.

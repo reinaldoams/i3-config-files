@@ -201,7 +201,7 @@ bar {
     output HDMI-A-0
     tray_output none
     workspace_min_width 30
-    status_command i3status -c ~/.config/i3status/hdmi.conf | i3status-title-on-bar --color '#ffffff' | ~/.config/i3/scripts/title-truncate-start.py
+    status_command python3 ~/.config/i3/scripts/spotify-bar.py "i3status -c ~/.config/i3status/hdmi.conf | i3status-title-on-bar --color '#ffffff' | ~/.config/i3/scripts/title-truncate-start.py"
     separator_symbol "•"
     position top
 
@@ -228,7 +228,7 @@ bar {
     tray_output HDMI-A-0
     workspace_buttons no
     binding_mode_indicator no
-    status_command python3 ~/.config/i3/scripts/spotify-bar.py "i3status -c ~/.config/i3status/hdmi-top.conf | sed -u 's/ GiB//g'"
+    status_command i3status -c ~/.config/i3status/hdmi-top.conf | sed -u 's/ GiB//g'
     separator_symbol "•"
     position top
 
