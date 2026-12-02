@@ -78,7 +78,7 @@ bindsym $mod+w exec brave-browser
 bindsym $mod+Shift+b exec google-chrome --incognito
 
 # screen lock shortcut
-bindsym $mod+l exec i3lock -i ~/Documents/wallpaper.png
+bindsym $mod+l exec env XSECURELOCK_SAVER=saver_mpv XSECURELOCK_BLANK_TIMEOUT=-1 XSECURELOCK_BLANK_DPMS_STATE=on XSECURELOCK_LIST_VIDEOS_COMMAND="find /home/reinaldo/Videos/lockscreen -type f" xsecurelock
 
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
@@ -206,8 +206,13 @@ client.background                 #1c1c1c
 
 # i3bar configuration
 bar {
-    status_command i3status -c ~/.config/i3/i3status.conf | sed -u -e 's/ bat 100% / bat full /' -e 's/ ram \([0-9.]*\) GiB / ram \1 /' | ~/.config/i3/scripts/christmas.sh | i3status-title-on-bar --color '#ffffff'
+    status_command i3status -c ~/.config/i3/i3status.conf | sed -u -e 's/ bat 100% / bat full /' -e 's/ ram \([0-9.]*\) GiB / ram \1 /' | ~/.config/i3/scripts/christmas.sh | i3status-title-on-bar --color '#ffffff' | python3 ~/.config/i3/scripts/input-device-bar.py
     # position top
+    # disable mouse-wheel workspace switching on bar
+    bindsym button4 nop
+    bindsym button5 nop
+    bindsym button6 nop
+    bindsym button7 nop
 
      colors {
         # 99x logo palette
@@ -236,6 +241,7 @@ for_window [class="knotes"] floating enable
 for_window [class="Steam"] floating enable
 for_window [class="steamwebhelper"] floating enable
 for_window [class="qBittorrent" title="^Add New Torrent$"] floating enable
+for_window [class="Thunar"] floating enable, resize set 1274 704, move position center
 
 for_window [class="plasmashell"] floating enable
 for_window [title="Desktop — Plasma"] kill, floating enable, border none
