@@ -46,55 +46,16 @@ def cached_title():
     return _last_title if time.monotonic() - _last_title_time <= FAILURE_GRACE else []
 
 
-def input_device_blocks():
-    """Show whether a physical keyboard and mouse are currently present."""
-    connected = {'keyboard': False, 'mouse': False}
-    try:
-        with open('/proc/bus/input/devices', encoding='utf-8') as devices:
-            for device in devices.read().split('\n\n'):
-                bus = next((line.split('Bus=', 1)[1].split()[0]
-                            for line in device.splitlines()
-                            if line.startswith('I: Bus=')), '')
-                name = next((line.split('Name="', 1)[1].rsplit('"', 1)[0]
-                             for line in device.splitlines()
-                             if line.startswith('N: Name="')), '').lower()
-                handlers = next((line.split('Handlers=', 1)[1].split()
-                                 for line in device.splitlines()
-                                 if line.startswith('H: Handlers=')), [])
-                if bus not in {'0003', '0005'} or any(
-                        word in name for word in (
-                            'controller', 'gamepad', 'consumer control')):
-                    continue
-                if ('kbd' in handlers and 'keyboard' in name
-                        and 'mouse' not in name and 'viper' not in name):
-                    connected['keyboard'] = True
-                if (any(handler.startswith('mouse') for handler in handlers)
-                        and 'keyboard' not in name):
-                    connected['mouse'] = True
-    except OSError:
-        pass
-
-    icons = (('keyboard', '󰌌'), ('mouse', '󰍽'))
-    blocks = [dict(name=f'{kind}_connected',
-                   full_text=f' {icon}{" " if kind == "mouse" else ""}',
-                   color='#50FA7B' if connected[kind] else '#6E6E6E',
-                   separator=False, separator_block_width=8)
-              for kind, icon in icons]
-    blocks.append(dict(name='input_device_separator', full_text='•',
-                       color='#ffffff', separator=False,
-                       separator_block_width=8))
-    return blocks
-
-
 def main():
-    process = subprocess.Popen(sys.argv[1], shell=True, stdout=subprocess.PIPE,
-                               text=True, bufsize=1)
     try:
-        header = json.loads(process.stdout.readline())
+        header_line = sys.stdin.readline()
+        if not header_line:
+            return
+        header = json.loads(header_line)
         header['click_events'] = False
         print(json.dumps(header), flush=True)
-        print(process.stdout.readline().rstrip(), flush=True)
-        for line in process.stdout:
+        print(sys.stdin.readline().rstrip(), flush=True)
+        for line in sys.stdin:
             body = line.strip()
             prefix = ',' if body.startswith(',') else ''
             try:
@@ -104,17 +65,15 @@ def main():
                         for field in ('full_text', 'short_text'):
                             if block.get(field):
                                 block[field] += ' '
-                position = next((i + 1 for i, block in enumerate(blocks)
-                                 if block.get('name') == 'window_title'), 0)
-                blocks[position:position] = input_device_blocks() + song_title()
+                title_position = next((i + 1 for i, block in enumerate(blocks)
+                                       if block.get('name') == 'window_title'), 0)
+                spotify_blocks = song_title()
+                blocks[title_position:title_position] = spotify_blocks
                 print(prefix + json.dumps(align_blocks(blocks), ensure_ascii=False), flush=True)
             except json.JSONDecodeError:
                 print(line, end='', flush=True)
     except BrokenPipeError:
         pass
-    finally:
-        process.terminate()
-        process.wait()
 
 
 if __name__ == '__main__':
